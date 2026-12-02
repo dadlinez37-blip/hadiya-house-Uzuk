@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Kirish — Hadiya House</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f1ea; display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; margin: 0; padding: 16px;
+    }
+    .login-card {
+      background: #fff; padding: 28px 24px; border-radius: 18px; width: 100%; max-width: 360px;
+      box-shadow: 0 8px 24px rgba(60, 40, 20, 0.08); border: 1px solid #e5dec9;
+    }
+    h2 { text-align: center; color: #5c4028; margin-bottom: 6px; font-size: 20px; }
+    p { text-align: center; color: #6e655f; font-size: 13px; margin-bottom: 20px; }
+    label { display: block; font-size: 12.5px; font-weight: 700; color: #5c4028; margin-bottom: 5px; }
+    input {
+      width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1.5px solid #d8ceb8;
+      border-radius: 10px; font-size: 14px; margin-bottom: 14px; outline: none;
+    }
+    input:focus { border-color: #b88946; }
+    button {
+      width: 100%; padding: 12px; background: #5c4028; color: #fff; border: none;
+      border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    button:hover { background: #47301d; }
+    .error {
+      background: #fde8e8; color: #c0392b; padding: 9px; border-radius: 8px;
+      font-size: 13px; text-align: center; margin-bottom: 14px; font-weight: 600;
+    }
+    .back-link {
+      display: block; text-align: center; margin-top: 16px;
+      color: #6e655f; font-size: 13px; text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <form class="login-card" method="POST">
+    <h2>HADIYA HOUSE</h2>
+    <p>Admin boshqaruv paneliga kirish</p>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+    <label>Login</label>
+    <input type="text" name="username" placeholder="Masalan: admin yoki menejer" required />
+
+    <label>Parol</label>
+    <input type="password" name="password" placeholder="••••••••" required />
+
+    <button type="submit">Kirish →</button>
+    <a href="/" class="back-link">← Xaridorlar katalogiga qaytish</a>
+  </form>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Hadiya House</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f1ea; color: #1f1b18; margin: 0; padding: 16px; }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; background: #4b331f; color: #fff; padding: 14px 18px; border-radius: 14px; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
+    .topbar a { color: #fff; text-decoration: none; background: rgba(255,255,255,0.18); padding: 7px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; }
+    .topbar .logout-btn { background: #c0392b; }
+    .msg { background: #d4edda; color: #155724; padding: 11px 14px; border-radius: 10px; margin-bottom: 14px; font-weight: 600; }
+    .box { background: #fff; border: 1px solid #e5dec9; border-radius: 16px; padding: 18px; margin-bottom: 18px; box-shadow: 0 3px 12px rgba(0,0,0,0.04); }
+    h3 { margin: 0 0 12px; color: #5c4028; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12px; font-weight: 700; color: #5c4028; margin: 8px 0 4px; }
+    input, textarea, select { width: 100%; box-sizing: border-box; padding: 9px 11px; border: 1.5px solid #d8ceb8; border-radius: 9px; font-size: 13.5px; background: #fff; }
+    input[type="checkbox"] { width: auto; margin-right: 6px; }
+    textarea { min-height: 75px; }
+    .btn { background: #5c4028; color: #fff; border: none; padding: 10px 16px; border-radius: 9px; font-weight: 700; cursor: pointer; margin-top: 12px; }
+    .btn-green { background: #1e7e48; }
+    .btn-red { background: #c0392b; }
+    .prod-item { border: 1px solid #e5dec9; border-radius: 12px; padding: 14px; margin-top: 12px; background: #fcfbf8; }
+    .status-pill { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 20px; margin-left: 8px; }
+    .status-ok { background: #d4edda; color: #155724; }
+    .status-wait { background: #fff3cd; color: #856404; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div><strong>HADIYA HOUSE — ADMIN</strong> <small style="opacity:0.85;">({{ admin_user }})</small></div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <a href="/">← Saytni ko‘rish</a>
+      <a href="/logout" class="logout-btn">Chiqish</a>
+    </div>
+  </div>
+
+  {% if msg %}<div class="msg">✅ {{ msg }}</div>{% endif %}
+
+  <div class="box">
+    <h3>⚙️ Sayt va to‘lov sozlamalari</h3>
+    <form method="POST">
+      <input type="hidden" name="action" value="save_settings" />
+      <div class="grid2">
+        <div><label>Sayt nomi</label><input type="text" name="site_title" value="{{ settings.site_title }}" /></div>
+        <div><label>Karta raqami</label><input type="text" name="card_number" value="{{ settings.card_number }}" /></div>
+      </div>
+      <label>Qisqa tavsif</label>
+      <input type="text" name="site_subtitle" value="{{ settings.site_subtitle }}" />
+      <div class="grid2">
+        <div><label>Badge 1</label><input type="text" name="badge1" value="{{ settings.badge1 }}" /></div>
+        <div><label>Badge 2</label><input type="text" name="badge2" value="{{ settings.badge2 }}" /></div>
+      </div>
+      <div class="grid2">
+        <div><label>Karta egasi</label><input type="text" name="card_owner" value="{{ settings.card_owner }}" /></div>
+        <div><label>Telegram username (@ siz)</label><input type="text" name="tg_username" value="{{ settings.tg_username }}" /></div>
+      </div>
+      <div class="grid2">
+        <div><label>Telefon (tel: uchun)</label><input type="text" name="phone" value="{{ settings.phone }}" /></div>
+        <div><label>Telefon (ko‘rinadigan)</label><input type="text" name="phone_display" value="{{ settings.phone_display }}" /></div>
+      </div>
+      <button type="submit" class="btn">Sozlamalarni saqlash</button>
+    </form>
+  </div>
+
+  <div class="box">
+    <h3>➕ Yangi mahsulot qo‘shish</h3>
+    <form method="POST">
+      <input type="hidden" name="action" value="add_product" />
+      <div class="grid2">
+        <div><label>Nomi</label><input type="text" name="name" required /></div>
+        <div><label>Rasm manzili (masalan: /static/mahsi.jpg)</label><input type="text" name="image" placeholder="/static/rasm.jpg" /></div>
+      </div>
+      <label>Instagram test video havolasi (ixtiyoriy)</label>
+      <input type="url" name="video_url" placeholder="https://www.instagram.com/reel/..." />
+      <div class="grid3">
+        <div><label>Narxi (so‘m)</label><input type="number" name="price" required /></div>
+        <div><label>Eski narx (ixtiyoriy)</label><input type="number" name="old_price" value="0" /></div>
+        <div><label>Chegirma (%)</label><input type="number" name="discount_percent" value="0" min="0" max="95" /></div>
+      </div>
+      <label>Afzalliklar (har biri yangi qatordan)</label>
+      <textarea name="features"></textarea>
+      <label>Variantlar (vergul bilan ajrating)</label>
+      <input type="text" name="variants" placeholder="38 razmer, 39 razmer, 40 razmer" />
+      <label>Batafsil ma’lumot sarlavhasi</label>
+      <input type="text" name="details_title" placeholder="Batafsil ma’lumot" />
+      <label>Batafsil matn (HTML &lt;br&gt; mumkin)</label>
+      <textarea name="details"></textarea>
+      <button type="submit" class="btn btn-green">+ Qo‘shish</button>
+    </form>
+  </div>
+
+  <div class="box">
+    <h3>📦 Mavjud mahsulotlar ({{ products|length }} ta)</h3>
+    {% for p in products %}
+    <div class="prod-item">
+      <form method="POST">
+        <input type="hidden" name="action" value="edit_product" />
+        <input type="hidden" name="pid" value="{{ p.id }}" />
+        <div class="grid2">
+          <div><label>Nomi</label><input type="text" name="name" value="{{ p.name }}" /></div>
+          <div><label>Rasm manzili</label><input type="text" name="image" value="{{ p.image }}" /></div>
+        </div>
+        <label>Instagram test video havolasi</label>
+        <input type="url" name="video_url" value="{{ p.video_url or p.instagram_url or '' }}" placeholder="https://www.instagram.com/reel/..." />
+        <div class="grid3">
+          <div><label>Narxi (so‘m)</label><input type="number" name="price" value="{{ p.price }}" /></div>
+          <div><label>Eski narx</label><input type="number" name="old_price" value="{{ p.old_price or 0 }}" /></div>
+          <div><label>Chegirma (%)</label><input type="number" name="discount_percent" value="{{ p.discount_percent or 0 }}" min="0" max="95" /></div>
+        </div>
+        <label>Afzalliklar (har qatorda bittadan)</label>
+        <textarea name="features">{{ p.features | join('\n') }}</textarea>
+        <label>Variantlar (vergul bilan)</label>
+        <input type="text" name="variants" value="{{ p.variants | join(', ') }}" />
+        <label>Batafsil sarlavha</label>
+        <input type="text" name="details_title" value="{{ p.details_title }}" />
+        <label>Batafsil matn</label>
+        <textarea name="details">{{ p.details }}</textarea>
+        <button type="submit" class="btn">Saqlash</button>
+      </form>
+      <form method="POST" style="display:inline;">
+        <input type="hidden" name="action" value="delete_product" />
+        <input type="hidden" name="pid" value="{{ p.id }}" />
+        <button type="submit" class="btn btn-red" onclick="return confirm('O‘chirishni tasdiqlaysizmi?')">O‘chirish</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="box">
+    <h3>💬 Yangi mijoz fikri qo‘shish</h3>
+    <form method="POST">
+      <input type="hidden" name="action" value="add_review" />
+      <div class="grid2">
+        <div><label>Mijoz ismi</label><input type="text" name="author" placeholder="Masalan: Sardorbek" required /></div>
+        <div><label>Shahar / Hudud (ixtiyoriy)</label><input type="text" name="location" placeholder="Toshkent" /></div>
+      </div>
+      <div class="grid2">
+        <div><label>Qaysi mahsulot haqida (ixtiyoriy)</label><input type="text" name="product_name" placeholder="Eshell Mahsisi" /></div>
+        <div>
+          <label>Baho (yulduz)</label>
+          <select name="rating">
+            <option value="5" selected>★★★★★ (5)</option>
+            <option value="4">★★★★☆ (4)</option>
+            <option value="3">★★★☆☆ (3)</option>
+            <option value="2">★★☆☆☆ (2)</option>
+            <option value="1">★☆☆☆☆ (1)</option>
+          </select>
+        </div>
+      </div>
+      <label>Mijoz fikri</label>
+      <textarea name="comment" placeholder="Mijozning fikrini yozing..." required></textarea>
+      <button type="submit" class="btn btn-green">+ Fikr qo‘shish</button>
+    </form>
+  </div>
+
+  <div class="box">
+    <h3>🗣️ Mavjud mijozlar fikrlari ({{ reviews|length }} ta)</h3>
+    {% for r in reviews %}
+    <div class="prod-item">
+      <div>
+        <strong>{{ r.author }}</strong>
+        {% if r.approved is defined and r.approved %}
+          <span class="status-pill status-ok">Saytda ko‘rinmoqda</span>
+        {% else %}
+          <span class="status-pill status-wait">Tasdiq kutmoqda</span>
+        {% endif %}
+      </div>
+      <form method="POST">
+        <input type="hidden" name="action" value="edit_review" />
+        <input type="hidden" name="rid" value="{{ r.id }}" />
+        <div class="grid2">
+          <div><label>Mijoz ismi</label><input type="text" name="author" value="{{ r.author }}" required /></div>
+          <div><label>Shahar / Hudud</label><input type="text" name="location" value="{{ r.location }}" /></div>
+        </div>
+        <div class="grid2">
+          <div><label>Mahsulot nomi</label><input type="text" name="product_name" value="{{ r.product_name }}" /></div>
+          <div>
+            <label>Baho</label>
+            <select name="rating">
+              {% for s in [5, 4, 3, 2, 1] %}
+                <option value="{{ s }}" {% if (r.rating or 5) == s %}selected{% endif %}>{{ "★" * s }}{{ "☆" * (5 - s) }} ({{ s }})</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+        <label>Fikr matni</label>
+        <textarea name="comment" required>{{ r.comment }}</textarea>
+        <label style="margin-top:10px;">
+          <input type="checkbox" name="approved" {% if r.approved is not defined or r.approved %}checked{% endif %} />
+          Saytda ko‘rsatish (tasdiqlangan)
+        </label>
+        <button type="submit" class="btn">Saqlash</button>
+      </form>
+      <form method="POST" style="display:inline;">
+        <input type="hidden" name="action" value="delete_review" />
+        <input type="hidden" name="rid" value="{{ r.id }}" />
+        <button type="submit" class="btn btn-red" onclick="return confirm('Fikrni o‘chirishni tasdiqlaysizmi?')">O‘chirish</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+</body>
+</html>
