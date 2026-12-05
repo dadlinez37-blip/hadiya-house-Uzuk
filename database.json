@@ -10,26 +10,8 @@
     "phone": "+998988880292",
     "phone_display": "+998 98 888 02 92"
   },
-  "products": [
-    {
-      "id": 1,
-      "name": "Eshell Mahsisi",
-      "price": 380000,
-      "image": "/static/eshell-mahsisi.jpg",
-      "features": [
-        "100% tabiiy charm — oyoqni terlatmaydi va issiq saqlaydi",
-        "Suv o‘tkazmaydi, qishda muzlatmaydi",
-        "Mas'h tortishning barcha 7 shartiga javob beradi"
-      ],
-      "details_title": "📋 Mas'h tortishning 7 sharti (Batafsil)",
-      "details": "1. To‘piqni to‘liq yopadi.<br>2. Suv o‘tkazmaydi.<br>3. Bog‘ichsiz o‘zi tik turadi.<br>4. Qalin va mustahkam (6–8 km piyoda yurganda yirtilmaydi).<br>5. Tashqarisidan ichi ko‘rinmaydi.<br>6. Yirtig‘i yo‘q.<br>7. Old qismida mas'h tortishga yetarli yuza mavjud.",
-      "variants": [
-        "S (36–39)",
-        "M (39–42)",
-        "L (43–46)"
-      ]
-    },
-    {
+
+    
       "id": 2,
       "name": "Uzukli Elektron Tasbeh",
       "price": 350000,
@@ -51,6 +33,6 @@
         "Rose Gold — 18",
         "Rose Gold — 19"
       ]
-    }
-  ]
+    
+  
 }
